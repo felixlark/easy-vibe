@@ -8,6 +8,14 @@
 - 团队正本：[Cabinet/TEAM.md](https://github.com/smart-shadow/Cabinet/blob/main/TEAM.md)；跨端版本：[同步规范](https://github.com/smart-shadow/Cabinet/blob/main/organization/source-sync.md)。
 - 网页内容、交互例子和站点构建沿本仓现有开发命令与验证约束执行。 项目生命周期与真实绑定依据原 Issue、当前 writer 及官方运行配置确认。
 
+## GitHub Issue 决策
+
+- 团队事项需要用户决定时，唯一常规入口是唯一原 Issue 的「建议与选项」。写清一个问题、推荐方案、每项实际影响和答复后动作，把推荐项固定列为第一个 `A（推荐）`，再按需要列出 `B`、`C`；保留 `decision_key`、`fact_revision`、`return_to`，提供 Markdown 复选框和唯一的「确认以上选择」。
+- 用户在原 Issue 勾选并确认，或在 Issue 评论写清完整选择，才算正式答复。同一 `decision_key`／`fact_revision` 未答时不重发；已答项按原选择推进；归属未核或结果未知的事项保留 `unknown`，不视为默认选择。
+- 项目主管和专员不在 Codex 任务线程使用原生 Ask 卡、`request_user_input*` 或自由文本选项询问团队事项。已有原 Issue 的补充依据、事实、凭证和选择也沿原案记录；只有用户本人认证挑战或平台强制且无法在 Issue 完成的操作，才使用宿主即时入口。
+- 旧未答询问只在唯一原 Issue 按当前正式格式迁移一次，保留原 `decision_key`、`fact_revision`、已核答复和现有选项状态。已答项不重问，历史记录不批量改写。
+- 事项继续沿唯一原 Issue、实际专员、结果负责人和唯一 writer 办理。项目组主管定时心跳保持停用；收到交办、原 Issue／PR 进展或专员回件时仍沿原案办理。
+
 ## Project Structure & Module Organization
 
 - `docs/`: VitePress site source (Markdown content, sidebar/nav, assets referenced by docs).
