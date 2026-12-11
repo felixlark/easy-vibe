@@ -28,6 +28,13 @@
 - 主管完成唯一原 Issue／PR 写入并读回，并取得接收方角色对应的投递回执后，立即从该交办返回。本轮只有这一交办时立即结束，不等待 ACK、Queue 消费、实际开工、构建、安装、发布、设备验收或最终完成，也不继续巡办、轮询、催办或处理同批其他待办。
 - 后续由原 Issue／PR、专员回件或既有正式触发续办。收到这些事件前，保留现有暂停、授权、待答、`unknown` 和唯一 writer。本条不启动或恢复任何业务及项目定时调度。
 
+## A2A/1 与 Issue 正文
+
+- 新 A2A 使用人话短笺、固定句 `回复时请使用说人话技能，重新格式化。` 和最后一条非空单行 `A2A/1 {...}`。机读尾字段为 `v`、`id`、`reply_to`、`intent`、`from`、`to`、`issue`、`action`、`reply`，按需使用 `project`、`owner`、`writer`、`report_to`、`blocker`。`intent` 使用 `dispatch/ask/report/block/complete/close`。正式派工、完成回件、卡点和结案必须带规范 Issue／PR URL。`block` 必须另带 `blocker`，值为 `access/decision/dependency/technical/unknown`；`ask` 可带 `blocker`。
+- 机读尾只放定位、动作和责任交接，不复制验收标准、证据、`sent_at`、`message_id` 或等待字段。`reply=later` 不产生等待或 ACK。旧 `A2A|do|...` 尾巴继续可读，历史不批量改写，新正式消息不再使用旧尾巴。
+- 普通、`In progress`、`In review` 和结案前的 Issue 正文固定按顺序使用且只使用 `### 原始消息`、`### 已完成`、`### 缺口与堵点`、`### 建议与选项`。其中已完成段标题只写这四个字，不得出现第五段或用 `##`、粗体替代。
+- `Todo` 决策卡保留“用户意图／拟定方案／待决选项”三块模板，不套四段。新建、更新和重写使用当前格式；现有 Issue 在下一次因其他原因更新正文时迁移，不批量改写历史。
+
 ## iOS 真机测试
 
 - 真实 iPhone／iPad 的调试或验收只使用 Ghosthand Skill／CLI 的截图、设备端 OCR、点击、滑动、输入和日志能力。禁止使用 XCUITest、XCUIAutomation、Appium／WDA 或其他 UI Automation 操作真机。
