@@ -28,6 +28,14 @@
 - 主管完成唯一原 Issue／PR 写入并读回，并取得接收方角色对应的投递回执后，立即从该交办返回。本轮只有这一交办时立即结束，不等待 ACK、Queue 消费、实际开工、构建、安装、发布、设备验收或最终完成，也不继续巡办、轮询、催办或处理同批其他待办。
 - 后续由原 Issue／PR、专员回件或既有正式触发续办。收到这些事件前，保留现有暂停、授权、待答、`unknown` 和唯一 writer。本条不启动或恢复任何业务及项目定时调度。
 
+## iOS 真机测试
+
+- 真实 iPhone／iPad 的调试或验收只使用 Ghosthand Skill／CLI 的截图、设备端 OCR、点击、滑动、输入和日志能力。禁止使用 XCUITest、XCUIAutomation、Appium／WDA 或其他 UI Automation 操作真机。
+- Simulator 上的 Swift Testing、单元／集成测试和必要的语义 UI 测试可以继续使用，但只能证明 Simulator 覆盖范围，不能替代真机证据。
+- Ghosthand 故障、设备未连接或签名／配对失败时，记录工具故障、影响和恢复条件，禁止回退到 UI Automation。只完成 Simulator 或静态检查时，结论必须明确适用范围。
+- 真机证据至少记录 Ghosthand 版本、实际设备与 OS、构建号、目标旅程、关键截图／OCR、操作结果和未验项。
+- 本条不改变设备授权、共享 writer、暂停、业务 Issue／PR 或发布流程。首个适用真机任务还须记录实际采用证据，只改文档不算 adopted。
+
 ## Project Structure & Module Organization
 
 - `docs/`: VitePress site source (Markdown content, sidebar/nav, assets referenced by docs).
