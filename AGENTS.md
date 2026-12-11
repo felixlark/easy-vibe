@@ -16,6 +16,12 @@
 - 旧未答询问只在唯一原 Issue 按当前正式格式迁移一次，保留原 `decision_key`、`fact_revision`、已核答复和现有选项状态。已答项不重问，历史记录不批量改写。
 - 事项继续沿唯一原 Issue、实际专员、结果负责人和唯一 writer 办理。项目组主管定时心跳保持停用；收到交办、原 Issue／PR 进展或专员回件时仍沿原案办理。
 
+## 主管交办与立即返回
+
+- 主管完成唯一原 Issue／PR 写入并读回，并按接收方角色取得投递回执后，立即从该交办返回。本轮只有这一交办时立即结束。此后不等待 ACK、Queue 消费、实际开工、构建、安装、发布、设备验收或最终完成，也不继续巡办、轮询、催办或处理同批其他待办。
+- 接收方是主管时使用 Codex Queue，省略 `--resume`，不打断。接收方是本组织已绑定专员时使用宿主官方直投，直接进入当前回合。跨组织正式交办只发给目标主管。Issue 写入读回、投递回执、实际消费、实际开工和最终验收分别举证。
+- 后续由原 Issue／PR、专员回件或既有正式触发续办。收到这些事件前，保留现有暂停、授权、待答、`unknown` 和唯一 writer。本条不启动或恢复任何业务及项目定时调度。
+
 ## Project Structure & Module Organization
 
 - `docs/`: VitePress site source (Markdown content, sidebar/nav, assets referenced by docs).
